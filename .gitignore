@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller / Build artifacts (subir .exe a GitHub Releases, no al árbol Git)
+build/
+dist/
+*.exe
+*.spec
+
+# Test outputs & temporary files
+test_out/
+temp_*/
+*.tmp
+*.img
+*.img.gz
+*.img.xz
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

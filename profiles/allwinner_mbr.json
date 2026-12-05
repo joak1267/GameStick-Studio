@@ -1,0 +1,10 @@
+{
+  "id": "allwinner_mbr_classic",
+  "name": "GameStick M8 / v37 / v40 (Allwinner MBR)",
+  "soc_family": "Allwinner",
+  "partition_scheme": "MBR",
+  "userdata_fs": "FAT32",
+  "database_type": "playlist_pl",
+  "protected_boot_mb": 64,
+  "notes": "Placas clásicas Allwinner Sunxi con tabla MBR y playlists .pl"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "r39_max_arkos",
+  "name": "R39 Max / Consola Portátil RK3326 (GPT / EmuELEC-ArkOS)",
+  "soc_family": "Rockchip",
+  "partition_scheme": "GPT",
+  "userdata_fs": "exFAT",
+  "database_type": "emuelec_xml",
+  "protected_boot_mb": 256,
+  "notes": "Consolas portátiles basadas en RK3326 con partición EASYROMS y gamelist.xml"
+}

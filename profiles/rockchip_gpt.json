@@ -1,0 +1,10 @@
+{
+  "id": "rockchip_gpt_modern",
+  "name": "Segam M8 / TV_GAME_V10 (Rockchip GPT)",
+  "soc_family": "Rockchip",
+  "partition_scheme": "GPT",
+  "userdata_fs": "exFAT",
+  "database_type": "sqlite_db",
+  "protected_boot_mb": 128,
+  "notes": "Placas Rockchip RK3032/RK3036 con tabla GPT, partición userdata y games.db"
+}
