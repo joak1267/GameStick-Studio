@@ -15,6 +15,8 @@ import threading, os, sys, time, math
 from core.detector import detect_board
 from core.engine import OptimizeOptions, run_optimization
 from core.flasher import list_removable_drives, flash_image_to_drive, VerificationError
+from core.win32_raw_io import is_admin
+from core.profiles import load_board_profiles
 from core.expander import expand_sd_partition
 from core.errors import (
     GameStickError,
@@ -78,7 +80,7 @@ class GameStickStudioApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         
-        self.title("GameStick Studio v1.7 | Universal Storage & Hardware Flashing Suite")
+        self.title("GameStick Studio v2.0 | Balena-Level Storage & Hardware Flashing Suite")
         self.geometry("1200x880")
         self.minsize(1080, 780)
         self.configure(fg_color=CLR_BG_DARK)
@@ -207,9 +209,10 @@ class GameStickStudioApp(ctk.CTk):
             text_color=CLR_SUCCESS
         ).pack(anchor="w", padx=10, pady=(8, 2))
         
+        profiles_count = len(load_board_profiles())
         ctk.CTkLabel(
             sidebar_footer,
-            text="Discos C: y D: aislados contra escritura accidental.",
+            text=f"Discos C: y D: aislados · {profiles_count} perfiles JSON cargados.",
             font=ctk.CTkFont(family="Segoe UI", size=10),
             text_color=CLR_TEXT_MUTED,
             wraplength=180,
@@ -234,10 +237,23 @@ class GameStickStudioApp(ctk.CTk):
         # Badges de telemetría superior
         badges_box = ctk.CTkFrame(self.header_frame, fg_color="transparent")
         badges_box.pack(side="right", padx=20, pady=14)
+
+        has_admin = is_admin()
+        self.badge_uac = ctk.CTkLabel(
+            badges_box,
+            text="🛡️ ADMIN RAW I/O" if has_admin else "⚠️ SIN ADMIN (MODO LECTURA)",
+            fg_color=CLR_SUCCESS_BG if has_admin else "#33250A",
+            text_color=CLR_SUCCESS if has_admin else CLR_WARNING,
+            corner_radius=6,
+            font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"),
+            padx=10,
+            pady=4
+        )
+        self.badge_uac.pack(side="left", padx=4)
         
         self.badge_version = ctk.CTkLabel(
             badges_box,
-            text="v1.7",
+            text="v2.0 · BALENA ENGINE",
             fg_color="#18202F",
             text_color="#38BDF8",
             corner_radius=6,
